@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Youssef Mohamed - Frontend Developer Portfolio. Building modern, responsive and interactive web applications." />
+  <title>Youssef | Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ CUSTOM CURSOR ═══ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ═══ LOADING SCREEN ═══ -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="loader-content">
+      <div class="loader-logo">Y<span>.</span></div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <p class="loader-text">Loading...</p>
+    </div>
+  </div>
+
+  <!-- ═══ SCROLL PROGRESS BAR ═══ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ═══ 3D BACKGROUND CANVAS ═══ -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ═══ GRADIENT BLUR SHAPES ═══ -->
+  <div class="glow-shape glow-1"></div>
+  <div class="glow-shape glow-2"></div>
+  <div class="glow-shape glow-3"></div>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header" id="header">
+    <nav class="navbar container">
+      <a href="#home" class="logo">Youssef<span>.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <a href="#" class="btn btn-primary btn-sm nav-cv" download>
+        <i class="fas fa-download"></i> Download CV
+      </a>
+
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ═══ MOBILE SIDEBAR ═══ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    <div class="sidebar-logo">Youssef<span>.</span></div>
+    <ul class="sidebar-links">
+      <li><a href="#home" class="sidebar-link"><i class="fas fa-house"></i> Home</a></li>
+      <li><a href="#about" class="sidebar-link"><i class="fas fa-user"></i> About</a></li>
+      <li><a href="#skills" class="sidebar-link"><i class="fas fa-code"></i> Skills</a></li>
+      <li><a href="#projects" class="sidebar-link"><i class="fas fa-laptop-code"></i> Projects</a></li>
+      <li><a href="#contact" class="sidebar-link"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+    <div class="sidebar-socials">
+      <a href="https://github.com/youssefmohamednabawy" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text hero-animate-left">
+        <div class="badge pulse-badge">
+          <i class="fas fa-circle status-dot"></i> Available for Work
+        </div>
+        <h1>
+          Hi, I'm <span class="gradient-text">Youssef</span><br>
+          I'm a <span class="typing-text" id="typingText"></span><span class="typing-cursor">|</span>
+        </h1>
+        <p>
+          Computer Science student passionate about creating responsive, cutting-edge and highly
+          interactive web applications using HTML, CSS, JavaScript and React.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary magnetic">
+            View Projects <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-outline magnetic">
+            Hire Me <i class="fas fa-paper-plane"></i>
+          </a>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/youssefmohamednabawy" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-image hero-animate-right">
+        <div class="image-wrapper">
+          <div class="image-glow"></div>
+          <img src="./img.jpeg" alt="Youssef Mohamed - Frontend Developer" loading="eager" />
+          <div class="floating-card card-1"><i class="fab fa-react"></i></div>
+          <div class="floating-card card-2"><i class="fab fa-js"></i></div>
+          <div class="floating-card card-3"><i class="fab fa-html5"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       STATS SECTION
+  ═══════════════════════════════════════ -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal reveal-bottom">
+          <div class="stat-number" data-target="3">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-item reveal reveal-bottom" style="transition-delay:120ms">
+          <div class="stat-number" data-target="6">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-item reveal reveal-bottom" style="transition-delay:240ms">
+          <div class="stat-number" data-target="1">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item reveal reveal-bottom" style="transition-delay:360ms">
+          <div class="stat-number" data-target="100">0</div>
+          <div class="stat-plus">%</div>
+          <div class="stat-label">Passion for Code</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About <span>Me</span></h2>
+      <div class="about-box glass-card reveal">
+        <div class="about-icon"><i class="fas fa-user-astronaut"></i></div>
+        <p>
+          I'm a Computer Science student and Frontend Developer focused on building clean, modern and
+          responsive websites. I enjoy creating real projects, experimenting with new design trends like
+          glassmorphism and 3D interactions, and constantly improving my UI/UX skills to deliver
+          premium digital experiences that leave a lasting impression.
+        </p>
+        <a href="#" class="btn btn-primary btn-sm" download>
+          <i class="fas fa-download"></i> Download CV
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SKILLS SECTION
+  ═══════════════════════════════════════ -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <h2 class="section-title reveal">My <span>Skills</span></h2>
+      <div class="skills-grid">
+
+        <div class="skill-card glass-card reveal reveal-bottom" style="transition-delay:100ms">
+          <i class="fab fa-html5 skill-icon html-color"></i>
+          <h3>HTML5</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+          <span class="skill-pct">95%</span>
+        </div>
+
+        <div class="skill-card glass-card reveal reveal-bottom" style="transition-delay:200ms">
+          <i class="fab fa-css3-alt skill-icon css-color"></i>
+          <h3>CSS3</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          <span class="skill-pct">90%</span>
+        </div>
+
+        <div class="skill-card glass-card reveal reveal-bottom" style="transition-delay:300ms">
+          <i class="fab fa-js skill-icon js-color"></i>
+          <h3>JavaScript</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          <span class="skill-pct">80%</span>
+        </div>
+
+        <div class="skill-card glass-card reveal reveal-bottom" style="transition-delay:400ms">
+          <i class="fab fa-react skill-icon react-color"></i>
+          <h3>React</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+          <span class="skill-pct">65%</span>
+        </div>
+
+        <div class="skill-card glass-card reveal reveal-bottom" style="transition-delay:500ms">
+          <i class="fas fa-mobile-alt skill-icon responsive-color"></i>
+          <h3>Responsive</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+          <span class="skill-pct">92%</span>
+        </div>
+
+        <div class="skill-card glass-card reveal reveal-bottom" style="transition-delay:600ms">
+          <i class="fab fa-git-alt skill-icon git-color"></i>
+          <h3>Git & GitHub</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          <span class="skill-pct">75%</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PROJECTS SECTION
+  ═══════════════════════════════════════ -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">Featured <span>Projects</span></h2>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="website">Websites</button>
+        <button class="filter-btn" data-filter="medical">Medical</button>
+        <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <div class="project-card glass-card tilt-card" data-category="website">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=900&auto=format&fit=crop"
+              alt="Travel Booking" loading="lazy">
+            <div class="project-overlay">
+              <a href="https://youssefmohamednabawy.github.io/travelL/" target="_blank" class="btn-circle" aria-label="Live Demo">
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+              <a href="https://github.com/youssefmohamednabawy/travelL" target="_blank" class="btn-circle" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <span class="project-category">Website</span>
+            <h3>Travel Booking</h3>
+            <p>موقع لحجز الرحلات الداخلية يتميز بتصميم عصري وواجهة مستخدم متجاوبة مع جميع الشاشات.</p>
+            <div class="tech-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card tilt-card" data-category="medical">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=900&auto=format&fit=crop"
+              alt="Al-Haya Hospital" loading="lazy">
+            <div class="project-overlay">
+              <a href="https://youssefmohamednabawy.github.io/Al-Haya-Hospital/" target="_blank" class="btn-circle" aria-label="Live Demo">
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+              <a href="https://github.com/youssefmohamednabawy/Al-Haya-Hospital" target="_blank" class="btn-circle" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <span class="project-category">Medical UI</span>
+            <h3>Al-Haya Hospital</h3>
+            <p>موقع متكامل لمستشفى الحياة يقدم خدمات عرض التخصصات، حجز المواعيد، ومعلومات التواصل بشكل احترافي.</p>
+            <div class="tech-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card tilt-card" data-category="ecommerce">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=900&auto=format&fit=crop"
+              alt="Fried Chicken Restaurant" loading="lazy">
+            <div class="project-overlay">
+              <a href="https://youssefmohamednabeew.github.io/RERE/" target="_blank" class="btn-circle" aria-label="Live Demo">
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+              <a href="https://github.com/youssefmohamednabeew/RERE" target="_blank" class="btn-circle" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <span class="project-category">E-Commerce</span>
+            <h3>Fried Chicken Restaurant</h3>
+            <p>منصة مطعم لعرض الوجبات السريعة مع تصميم جذاب واستعراض مميز للمنيو الكامل.</p>
+            <div class="tech-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       TESTIMONIALS SECTION
+  ═══════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="section-title reveal">What People <span>Say</span></h2>
+      <div class="testimonials-slider reveal">
+        <div class="testimonials-track" id="testimonialsTrack">
+
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p>"Youssef delivered an exceptional website for our hospital. The design is modern, clean and very professional. Highly recommend!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-user-tie"></i></div>
+              <div>
+                <h4>Dr. Ahmed Hassan</h4>
+                <span>Al-Haya Hospital Manager</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p>"An incredibly talented developer! He built our restaurant website with amazing attention to detail. The animations are stunning!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-utensils"></i></div>
+              <div>
+                <h4>Mohamed Ali</h4>
+                <span>Restaurant Owner</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+            <p>"Youssef created a beautiful and fully responsive travel website. Fast delivery, great communication, and excellent quality code!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-plane"></i></div>
+              <div>
+                <h4>Sara Khalil</h4>
+                <span>Travel Agency Director</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" id="sliderPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="sliderNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTACT SECTION
+  ═══════════════════════════════════════ -->
+  <section class="contact" id="contact">
+    <div class="container reveal">
+      <h2 class="section-title">Let's <span>Connect</span></h2>
+      <div class="contact-wrapper glass-card">
+
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+          <p>Ready to start a project? Let's talk!</p>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div><h4>Email</h4><p>ym6740098@gmail.com</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div><h4>WhatsApp</h4><p>+20 1152083508</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-github"></i></div>
+            <div><h4>GitHub</h4><p>github.com/youssefmohamednabawy</p></div>
+          </div>
+          <div class="contact-socials">
+            <a href="https://github.com/youssefmohamednabawy" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Formspree: replace YOUR_FORM_ID with your actual Formspree form ID -->
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xredkerr" method="POST">
+          <div class="form-group">
+            <input type="text" name="name" id="userName" placeholder="Your Name" required autocomplete="name">
+            <label for="userName">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" id="userEmail" placeholder="Your Email" required autocomplete="email">
+            <label for="userEmail">Your Email</label>
+          </div>
+          <div class="form-group">
+            <input type="text" name="subject" id="userSubject" placeholder="Subject">
+            <label for="userSubject">Subject</label>
+          </div>
+          <div class="form-group">
+            <textarea name="message" id="userMessage" placeholder="Your Message" rows="5" required></textarea>
+            <label for="userMessage">Your Message</label>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" id="submitBtn">
+            <span class="btn-text">Send Message <i class="fas fa-paper-plane"></i></span>
+            <span class="btn-loading" style="display:none"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+          </button>
+          <div class="form-message" id="formMessage"></div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">Youssef<span>.</span></a>
+          <p>Building digital experiences that inspire and innovate.</p>
+          <div class="social-links">
+            <a href="https://github.com/youssefmohamednabawy" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="https://youssefmohamednabawy.github.io/travelL/" target="_blank">Travel Booking</a></li>
+            <li><a href="https://youssefmohamednabawy.github.io/Al-Haya-Hospital/" target="_blank">Al-Haya Hospital</a></li>
+            <li><a href="https://youssefmohamednabeew.github.io/RERE/" target="_blank">Fried Chicken</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>© 2026 <span class="gradient-text">Youssef Mohamed</span>. All rights reserved.</p>
+        <p>Made with <i class="fas fa-heart" style="color:#ff4d6d"></i> & <i class="fas fa-coffee" style="color:#f7df1e"></i></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ BACK TO TOP ═══ -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
